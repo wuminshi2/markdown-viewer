@@ -1,0 +1,45 @@
+.math-inline,
+.math-display {
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+}
+
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08em;
+}
+
+.math-display {
+  display: block;
+  text-align: center;
+  font-size: 1.15em;
+  line-height: 1.8;
+}
+
+.math-frac {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 0.18em;
+}
+
+.math-frac > span:first-child {
+  border-bottom: 1px solid currentColor;
+  padding: 0 0.25em 0.08em;
+}
+
+.math-frac > span:last-child {
+  padding: 0.08em 0.25em 0;
+}
+
+.math-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0.04em;
+}
+
+.math-sqrt > span:last-child {
+  border-top: 1px solid currentColor;
+  padding: 0 0.15em;
+}

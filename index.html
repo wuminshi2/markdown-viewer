@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Markdown 文件查看器</title>
+    <link rel="stylesheet" href="./vendor/highlight-theme.css">
+    <link rel="stylesheet" href="./vendor/katex-lite.css">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <div>
+            <h1>Markdown 文件查看器</h1>
+            <p id="fileMeta">拖拽或选择 .md / .markdown 文件</p>
+          </div>
+        </div>
+        <div class="toolbar" aria-label="工具栏">
+          <button class="icon-button" id="openFileButton" type="button" title="打开文件" aria-label="打开文件">
+            <span aria-hidden="true">📄</span>
+          </button>
+          <button class="icon-button" id="themeToggle" type="button" title="切换主题" aria-label="切换主题">
+            <span id="themeIcon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+        <input id="fileInput" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden>
+      </header>
+
+      <main class="workspace" id="dropZone">
+        <aside class="sidebar" aria-label="文档目录">
+          <div class="sidebar-head">
+            <div class="sidebar-title">
+              <span>目录</span>
+              <span id="headingCount">0</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" type="button" title="收起目录" aria-label="收起目录" aria-expanded="true">
+              <span id="sidebarToggleIcon" aria-hidden="true">‹</span>
+            </button>
+          </div>
+          <nav id="toc" class="toc">
+            <p class="toc-empty">打开文件后生成目录</p>
+          </nav>
+        </aside>
+
+        <section class="viewer-panel">
+          <div id="notice" class="notice" role="status" hidden></div>
+          <article id="preview" class="markdown-body">
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">MD</div>
+              <h2>打开一个 Markdown 文件</h2>
+              <p>支持拖拽文件到此窗口，或点击右上角按钮选择文件。内容只在本地浏览器读取。</p>
+              <button id="emptyOpenButton" class="primary-button" type="button">选择文件</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./vendor/purify.min.js"></script>
+    <script src="./vendor/marked.min.js"></script>
+    <script src="./vendor/highlight-lite.js"></script>
+    <script src="./vendor/katex-lite.js"></script>
+    <script src="./vendor/mermaid-lite.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
